@@ -1,9 +1,39 @@
 [
   {
+    "date": "2026-12-02",
+    "title": "【2日目その1】けんきさん主催のRustにアベレージチームで乗り込む",
+    "type": "LIVE",
+    "isLive": true,
+    "game": "",
+    "participants": [],
+    "url": "https://www.youtube.com/watch?v=bY-aX1Mmi_Q",
+    "videoId": "bY-aX1Mmi_Q"
+  },
+  {
+    "date": "2026-12-02",
+    "title": "【2日目その2】けんきさん主催のRustにアベレージチームで乗り込む",
+    "type": "VIDEO",
+    "isLive": false,
+    "game": "",
+    "participants": [],
+    "url": "https://www.youtube.com/watch?v=WFv3GX1ayio",
+    "videoId": "WFv3GX1ayio"
+  },
+  {
+    "date": "2026-12-02",
+    "title": "【中野あるま視点】第２回アルジャンバカ決定戦",
+    "type": "VIDEO",
+    "isLive": false,
+    "game": "",
+    "participants": [],
+    "url": "https://www.youtube.com/watch?v=xr46BoS4XLw",
+    "videoId": "xr46BoS4XLw"
+  },
+  {
     "date": "2026-12-01",
     "title": "【1日目】けんきさん主催のRustにアベレージチームで乗り込む",
     "type": "LIVE",
-    "isLive": true,
+    "isLive": false,
     "game": "",
     "participants": [],
     "url": "https://www.youtube.com/watch?v=DnvEP3K6E9w",
