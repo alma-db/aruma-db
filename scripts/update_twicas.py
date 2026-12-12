@@ -97,9 +97,12 @@ def main():
         by_key[key] = e
     for account in ACCOUNTS:
         for e in fetch_account(account):
-            old = by_key.get(e["movieId"]) or by_key.get(f"{e['date']} {e['time']}")
+            datetime_key = f"{e['date']} {e['time']}"
+            old = by_key.get(e["movieId"]) or by_key.get(datetime_key)
             if old and old.get("title") and not e["title"]:
                 e["title"] = old["title"]  # 手で付けたタイトルは残す
+            # movieId のない旧形式の同じ配信が残ると二重表示になるので消す
+            by_key.pop(datetime_key, None)
             by_key[e["movieId"]] = e
     rows = sorted(by_key.values(), key=lambda x: (x["date"], x.get("time", "")), reverse=True)
     DATA_PATH.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
