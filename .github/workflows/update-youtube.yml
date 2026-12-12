@@ -30,12 +30,17 @@ jobs:
       - name: Update TwitCasting
         run: python scripts/update_twicas.py
 
+      - name: Update Harumin HQ
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/update_harumin.py
+
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add data/videos.json data/twitch.json data/twicas.json
+          git add data/videos.json data/twitch.json data/twicas.json data/harumin.json
 
           if git diff --cached --quiet; then
             echo "No changes"
