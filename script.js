@@ -233,8 +233,9 @@ function renderCalendar() {
             </div>`).join("")}
 
           ${dayHarumin.map(v=>`
-            <a href="${v.url}" target="_blank" class="calendar-harumin" title="${esc(v.title)}">
-              🩵 はるみんHQ
+            <a href="${v.url}" target="_blank" class="calendar-item calendar-harumin" title="${esc(v.title)}">
+              <img src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg">
+              <span>はるみんHQ</span>
             </a>`).join("")}
 
           ${dayYokupara.map(v=>`
@@ -243,8 +244,9 @@ function renderCalendar() {
             </a>`).join("")}
 
           ${dayTwicas.map(v=>`
-            <div class="calendar-twitcasting" title="${esc(v.title||"ツイキャス")}">
-              🎙️ ${esc(v.time||"")} ツイキャス
+            <div class="calendar-item calendar-twitcasting" title="${esc(v.time||"")} ${esc(v.title||"ツイキャス")}">
+              <img src="images/twicas.jpg">
+              <span>ツイキャス</span>
             </div>`).join("")}
 
         </div>
