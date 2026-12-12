@@ -228,7 +228,7 @@ function renderCalendar() {
 
           ${dayTwicas.map(v=>`
             <div class="calendar-twitcasting" title="${esc(v.title||"ツイキャス")}">
-              🎙️ ツイキャス
+              🎙️ ${esc(v.time||"")} ツイキャス
             </div>`).join("")}
 
         </div>
