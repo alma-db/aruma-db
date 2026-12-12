@@ -1,4 +1,4 @@
-let videos = [], twitchVideos = [], events = [], twicas = [], schedule = [];
+let videos = [], twitchVideos = [], events = [], twicas = [], schedule = [], harumin = [], yokupara = [];
 let selectedType = "ALL", view = "card";
 let showAllVideos = false, showAllTwitch = false;
 const INITIAL_VIDEO_COUNT = 6;
@@ -27,14 +27,18 @@ Promise.all([
   fetch("data/twitch.json").then(r=>r.json()),
   fetch("data/events.json").then(r=>r.json()),
   fetch("data/twicas.json").then(r=>r.json()),
-  fetch("data/schedule.json").then(r=>r.ok?r.json():[]).catch(()=>[])
+  fetch("data/schedule.json").then(r=>r.ok?r.json():[]).catch(()=>[]),
+  fetch("data/harumin.json").then(r=>r.ok?r.json():[]).catch(()=>[]),
+  fetch("data/yokupara.json").then(r=>r.ok?r.json():[]).catch(()=>[])
 ])
-.then(([v,t,e,c,sc]) => {
+.then(([v,t,e,c,sc,h,y]) => {
   videos = v.sort((a,b)=>b.date.localeCompare(a.date));
   twitchVideos = t.sort((a,b)=>b.date.localeCompare(a.date));
   events = e;
   twicas = c;
   schedule = sc || [];
+  harumin = h || [];
+  yokupara = y || [];
   buildMonths();
   render();
   renderTwitch();
@@ -190,6 +194,8 @@ function renderCalendar() {
     const dayVideos = videos.filter(v=>v.date===date);
     const dayTwitch = twitchVideos.filter(v=>v.date===date);
     const dayTwicas = twicas.filter(v=>v.date===date);
+    const dayHarumin = harumin.filter(v=>v.date===date);
+    const dayYokupara = yokupara.filter(v=>v.date===date);
     const daySchedule = schedule
       .filter(v=>v.date===date && !scheduleArchived(v))
       .sort((a,b)=>String(a.time||"").localeCompare(String(b.time||"")));
@@ -225,6 +231,16 @@ function renderCalendar() {
               <span>🕗 ${esc(v.time||"")} 予定</span>
               <strong>${esc(v.title)}</strong>
             </div>`).join("")}
+
+          ${dayHarumin.map(v=>`
+            <a href="${v.url}" target="_blank" class="calendar-harumin" title="${esc(v.title)}">
+              🟩 はるみんHQ
+            </a>`).join("")}
+
+          ${dayYokupara.map(v=>`
+            <a href="${v.url}" target="_blank" class="calendar-yokupara" title="${esc(v.title)}">
+              ⭐ よく☆ぱら
+            </a>`).join("")}
 
           ${dayTwicas.map(v=>`
             <div class="calendar-twitcasting" title="${esc(v.title||"ツイキャス")}">
