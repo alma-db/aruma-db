@@ -234,12 +234,12 @@ function renderCalendar() {
 
           ${dayHarumin.map(v=>`
             <a href="${v.url}" target="_blank" class="calendar-harumin" title="${esc(v.title)}">
-              🟩 はるみんHQ
+              🩵 はるみんHQ
             </a>`).join("")}
 
           ${dayYokupara.map(v=>`
             <a href="${v.url}" target="_blank" class="calendar-yokupara" title="${esc(v.title)}">
-              ⭐ よく☆ぱら
+              💜 よく☆ぱら
             </a>`).join("")}
 
           ${dayTwicas.map(v=>`
