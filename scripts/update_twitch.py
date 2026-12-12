@@ -113,7 +113,8 @@ while True:
                 f"https://www.twitch.tv/{TWITCH_USER}"
             ),
             "videoId": item.get("id", ""),
-            "thumbnail": item.get("thumbnail_url", "")
+            "thumbnail": item.get("thumbnail_url", ""),
+            "archiveAvailable": True
         })
 
     cursor = data.get("pagination", {}).get("cursor")
@@ -150,26 +151,82 @@ if streams:
         "game": stream.get("game_name", ""),
         "participants": [],
         "url": f"https://www.twitch.tv/{TWITCH_USER}",
-        "videoId": "",
-        "thumbnail": ""
+        # アーカイブが残らなくても「配信していた事実」を残すため、
+        # 配信開始時刻から仮のIDを作る
+        "videoId": f"live-{stream['started_at']}",
+        "thumbnail": "",
+        "archiveAvailable": False,
+        "isLive": True
     })
 
 
 # =========================
-# 重複削除
+# 既存データと合体（重複削除）
+# Twitchのアーカイブは一定期間で消えるため、
+# 「今残っている分」で上書きすると過去の記録まで消えてしまう。
+# 既存の data/twitch.json を読み込み、新しく取れた分と合体させる。
+# APIが空を返しても、既存の記録はそのまま残る。
 # =========================
+
+# 今回の取得でアーカイブとして確認できたID（合体前に控えておく）
+fresh_archive_ids = {
+    v["videoId"] for v in videos if v.get("archiveAvailable")
+}
+fresh_live_ids = {
+    v["videoId"] for v in videos if v.get("isLive")
+}
+
+existing = []
+
+if OUT.exists():
+    try:
+        loaded = json.loads(OUT.read_text(encoding="utf-8"))
+        if isinstance(loaded, list):
+            existing = loaded
+    except (json.JSONDecodeError, OSError):
+        existing = []
 
 unique = {}
 
-for video in videos:
+# 先に既存データを入れ、同じ videoId は新しい取得結果で上書きする
+for video in existing + videos:
 
     video_id = video.get("videoId")
 
-    if video_id and video_id not in unique:
+    if video_id:
         unique[video_id] = video
 
 
 videos = list(unique.values())
+
+current_archive_ids = fresh_archive_ids
+# アーカイブが付いた配信の (日付, タイトル)
+archived_keys = {
+    (v.get("date"), v.get("title")) for v in videos
+    if v.get("videoId") in current_archive_ids
+}
+
+cleaned = []
+for video in videos:
+    video_id = str(video.get("videoId", ""))
+
+    # 配信中として記録した仮データに、後からアーカイブが付いたら
+    # アーカイブ側だけを残す（同じ配信が2件にならないように）
+    if video_id.startswith("live-") and (video.get("date"), video.get("title")) in archived_keys:
+        continue
+
+    # 今回確認できなかった古いアーカイブは「消えた」印を付ける。
+    # 記録自体（日付・タイトル）は消さない。
+    if video_id and not video_id.startswith("live-") and video_id not in current_archive_ids:
+        video["archiveAvailable"] = False
+
+    # 配信中フラグは、今回実際に配信中だったもの以外は下ろす
+    if video_id not in fresh_live_ids:
+        video.pop("isLive", None)
+
+    cleaned.append(video)
+
+videos = cleaned
 
 
 # =========================
