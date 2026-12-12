@@ -601,3 +601,9 @@ th {
 .calendar-yokupara { background: #f1e8ff; color: #7a3db8; }
 .legend-harumin { color: #0277bd; }
 .legend-yokupara { color: #7a3db8; }
+
+/* サムネイル表示（はるみんHQ・ツイキャス） */
+.calendar-harumin { background: #e1f3fb; }
+.calendar-harumin span { color: #0277bd; }
+.calendar-twitcasting { background: #e0f2e4; }
+.calendar-twitcasting span { color: #1b7a3d; }
