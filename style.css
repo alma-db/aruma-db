@@ -567,3 +567,20 @@ th {
 .events-past summary::after { content: " ▼"; }
 .events-past[open] summary::after { content: " ▲"; }
 .events-past-list { margin-top: 10px; }
+
+/* 配信予定 */
+.calendar-schedule {
+  background: #fff0f6;
+  border: 1.5px dashed #e75480;
+  color: #c2185b;
+  padding: 5px 3px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.35;
+  word-break: break-all;
+}
+.calendar-schedule span { display: block; }
+.calendar-schedule strong { display: block; font-size: 11px; }
+.legend-schedule { color: #c2185b; }
