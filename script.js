@@ -286,21 +286,21 @@ function renderEvents() {
   const today=new Date();
   today.setHours(0,0,0,0);
 
-  el.innerHTML=[...events]
-    .sort((a,b)=>new Date(a.startDate)-new Date(b.startDate))
-    .map(e=>{
-      const start=new Date(e.startDate);
-      const end=e.endDate?new Date(e.endDate):null;
-      start.setHours(0,0,0,0);
-      if(end) end.setHours(23,59,59,999);
+  const withStatus=events.map(e=>{
+    const start=new Date(e.startDate);
+    const end=e.endDate?new Date(e.endDate):null;
+    start.setHours(0,0,0,0);
+    if(end) end.setHours(23,59,59,999);
+    const past=end?today>end:false;
+    const now=!past&&today>=start;
+    return {...e,_past:past,_now:now};
+  });
 
-      const past=end?today>end:false;
-      const now=!past&&today>=start;
-      const status=now?"開催中":past?"終了":"開催予定";
-      const cls=now?"status-now":past?"status-past":"status-upcoming";
-
-      return `
-        <article class="event-card ${past?"event-past":""}">
+  const card=(e,large)=>{
+    const status=e._now?"開催中":e._past?"終了":"開催予定";
+    const cls=e._now?"status-now":e._past?"status-past":"status-upcoming";
+    return `
+        <article class="event-card ${large?"event-large":""} ${e._past?"event-past":""}">
           <div class="event-status ${cls}">${status}</div>
           <div class="event-date">📅 ${formatEventDate(e.startDate)} 〜 ${e.endDate?formatEventDate(e.endDate):"売り切れ次第終了"}</div>
           <h3>${esc(e.title)}</h3>
@@ -308,9 +308,24 @@ function renderEvents() {
           ${e.description?`<p>${esc(e.description)}</p>`:""}
           ${e.url?`<a href="${e.url}" target="_blank">詳細を見る →</a>`:""}
         </article>`;
-    }).join("");
-}
+  };
 
+  const active=withStatus.filter(e=>!e._past)
+    .sort((a,b)=>new Date(a.startDate)-new Date(b.startDate));
+  const past=withStatus.filter(e=>e._past)
+    .sort((a,b)=>new Date(b.endDate||b.startDate)-new Date(a.endDate||a.startDate));
+
+  el.innerHTML=
+    (active.length
+      ? active.map(e=>card(e,true)).join("")
+      : '<div class="events-empty">現在、開催中・開催予定のイベントはありません。</div>')
+    + (past.length
+      ? `<details class="events-past">
+           <summary>終了したイベント（${past.length}件）を見る</summary>
+           <div class="events-past-list">${past.map(e=>card(e,false)).join("")}</div>
+         </details>`
+      : "");
+}
 
 function formatEventDate(s) {
   const d=new Date(s);
