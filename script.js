@@ -1,4 +1,4 @@
-let videos = [], twitchVideos = [], events = [], twicas = [];
+let videos = [], twitchVideos = [], events = [], twicas = [], schedule = [];
 let selectedType = "ALL", view = "card";
 let showAllVideos = false, showAllTwitch = false;
 const INITIAL_VIDEO_COUNT = 6;
@@ -26,13 +26,15 @@ Promise.all([
   fetch("data/videos.json").then(r=>r.json()),
   fetch("data/twitch.json").then(r=>r.json()),
   fetch("data/events.json").then(r=>r.json()),
-  fetch("data/twicas.json").then(r=>r.json())
+  fetch("data/twicas.json").then(r=>r.json()),
+  fetch("data/schedule.json").then(r=>r.ok?r.json():[]).catch(()=>[])
 ])
-.then(([v,t,e,c]) => {
+.then(([v,t,e,c,sc]) => {
   videos = v.sort((a,b)=>b.date.localeCompare(a.date));
   twitchVideos = t.sort((a,b)=>b.date.localeCompare(a.date));
   events = e;
   twicas = c;
+  schedule = sc || [];
   buildMonths();
   render();
   renderTwitch();
@@ -152,6 +154,21 @@ function moreButton(n,all,type) {
 
 
 /* カレンダー */
+
+/* 配信予定（アーカイブが出たら予定は隠す） */
+function scheduleArchived(s) {
+  const norm = t => String(t||"").toLowerCase().replace(/[\s　]/g,"");
+  const keywords = (s.keywords && s.keywords.length ? s.keywords : [s.title]).map(norm);
+  const d = new Date(s.date+"T00:00:00");
+  const dates = [0,1].map(n=>{
+    const x = new Date(d); x.setDate(x.getDate()+n);
+    return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+  });
+  const hit = item => dates.includes(item.date) &&
+    keywords.some(k => k && norm(item.title).includes(k));
+  return videos.some(v => v.type==="LIVE" && hit(v)) || twitchVideos.some(hit);
+}
+
 function renderCalendar() {
   if (!calendarEl) return;
 
@@ -173,6 +190,9 @@ function renderCalendar() {
     const dayVideos = videos.filter(v=>v.date===date);
     const dayTwitch = twitchVideos.filter(v=>v.date===date);
     const dayTwicas = twicas.filter(v=>v.date===date);
+    const daySchedule = schedule
+      .filter(v=>v.date===date && !scheduleArchived(v))
+      .sort((a,b)=>String(a.time||"").localeCompare(String(b.time||"")));
 
     html += `
       <div class="calendar-day">
@@ -198,6 +218,13 @@ function renderCalendar() {
               <img src="${twitchThumb(v.thumbnail,320,180)}">
               <span>Twitch</span>
             </a>`).join("")}
+
+          ${daySchedule.map(v=>`
+            <div class="calendar-schedule"
+              title="${esc(v.title)}${v.participants&&v.participants.length?"｜"+esc(v.participants.join("、")):""}">
+              <span>🕗 ${esc(v.time||"")} 予定</span>
+              <strong>${esc(v.title)}</strong>
+            </div>`).join("")}
 
           ${dayTwicas.map(v=>`
             <div class="calendar-twitcasting" title="${esc(v.title||"ツイキャス")}">
