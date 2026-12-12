@@ -540,3 +540,30 @@ th {
     font-size: 13px;
   }
 }
+
+/* 開催中・開催予定を大きく、終了分は折りたたみ */
+.event-large {
+  padding: 20px;
+  margin-bottom: 14px;
+  border-width: 2px;
+}
+.event-large .event-date { font-size: 15px; }
+.event-large h3 { font-size: 22px; line-height: 1.4; }
+.event-large .event-place { font-size: 14px; }
+.event-large p { font-size: 15px; }
+.event-large .event-status { font-size: 13px; padding: 5px 12px; }
+.events-past { margin-top: 6px; }
+.events-past summary {
+  cursor: pointer;
+  padding: 13px 16px;
+  background: #f8f8fa;
+  border: 1px solid #e7e8ee;
+  border-radius: 14px;
+  font-weight: bold;
+  color: #555;
+  list-style: none;
+}
+.events-past summary::-webkit-details-marker { display: none; }
+.events-past summary::after { content: " ▼"; }
+.events-past[open] summary::after { content: " ▲"; }
+.events-past-list { margin-top: 10px; }
