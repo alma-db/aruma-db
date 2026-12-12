@@ -297,8 +297,8 @@ input {
 }
 
 .calendar-twitcasting {
-  background: #f1e8ff;
-  color: #7a3db8;
+  background: #e0f2e4;
+  color: #1b7a3d;
   padding: 5px 3px;
   border-radius: 6px;
   font-size: 10px;
@@ -585,7 +585,7 @@ th {
 .calendar-schedule strong { display: block; font-size: 11px; }
 .legend-schedule { color: #c2185b; }
 
-.legend-twicas { color: #7a3db8; }
+.legend-twicas { color: #1b7a3d; }
 
 .calendar-harumin, .calendar-yokupara {
   display: block;
@@ -597,7 +597,7 @@ th {
   text-decoration: none;
   word-break: break-all;
 }
-.calendar-harumin { background: #e0f2e4; color: #1b7a3d; }
-.calendar-yokupara { background: #fff3d6; color: #9a6a00; }
-.legend-harumin { color: #1b7a3d; }
-.legend-yokupara { color: #9a6a00; }
+.calendar-harumin { background: #e1f3fb; color: #0277bd; }
+.calendar-yokupara { background: #f1e8ff; color: #7a3db8; }
+.legend-harumin { color: #0277bd; }
+.legend-yokupara { color: #7a3db8; }
