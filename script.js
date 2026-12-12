@@ -290,11 +290,11 @@ function renderEvents() {
     .sort((a,b)=>new Date(a.startDate)-new Date(b.startDate))
     .map(e=>{
       const start=new Date(e.startDate);
-      const end=new Date(e.endDate);
+      const end=e.endDate?new Date(e.endDate):null;
       start.setHours(0,0,0,0);
-      end.setHours(23,59,59,999);
+      if(end) end.setHours(23,59,59,999);
 
-      const past=today>end;
+      const past=end?today>end:false;
       const now=!past&&today>=start;
       const status=now?"開催中":past?"終了":"開催予定";
       const cls=now?"status-now":past?"status-past":"status-upcoming";
@@ -302,7 +302,7 @@ function renderEvents() {
       return `
         <article class="event-card ${past?"event-past":""}">
           <div class="event-status ${cls}">${status}</div>
-          <div class="event-date">📅 ${formatEventDate(e.startDate)} 〜 ${formatEventDate(e.endDate)}</div>
+          <div class="event-date">📅 ${formatEventDate(e.startDate)} 〜 ${e.endDate?formatEventDate(e.endDate):"売り切れ次第終了"}</div>
           <h3>${esc(e.title)}</h3>
           ${e.place?`<div class="event-place">📍 ${esc(e.place)}</div>`:""}
           ${e.description?`<p>${esc(e.description)}</p>`:""}
