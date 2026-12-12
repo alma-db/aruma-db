@@ -1,4 +1,3 @@
-```js
 let videos = [], twitchVideos = [], events = [], twicas = [];
 let selectedType = "ALL", view = "card";
 let showAllVideos = false, showAllTwitch = false;
@@ -309,4 +308,3 @@ function formatEventDate(s) {
   const d=new Date(s);
   return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
 }
-```
