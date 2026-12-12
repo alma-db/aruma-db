@@ -584,3 +584,5 @@ th {
 .calendar-schedule span { display: block; }
 .calendar-schedule strong { display: block; font-size: 11px; }
 .legend-schedule { color: #c2185b; }
+
+.legend-twicas { color: #7a3db8; }
