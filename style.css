@@ -586,3 +586,18 @@ th {
 .legend-schedule { color: #c2185b; }
 
 .legend-twicas { color: #7a3db8; }
+
+.calendar-harumin, .calendar-yokupara {
+  display: block;
+  font-size: 11px;
+  line-height: 1.3;
+  padding: 2px 4px;
+  margin-top: 2px;
+  border-radius: 4px;
+  text-decoration: none;
+  word-break: break-all;
+}
+.calendar-harumin { background: #e0f2e4; color: #1b7a3d; }
+.calendar-yokupara { background: #fff3d6; color: #9a6a00; }
+.legend-harumin { color: #1b7a3d; }
+.legend-yokupara { color: #9a6a00; }
