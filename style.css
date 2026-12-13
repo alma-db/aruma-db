@@ -620,5 +620,5 @@ th {
 .section-title + .calendar-section,
 .section-title + .events-section { margin-top: 12px; }
 
-.section-title { color: #2e7d32; }
+.section-title { color: #2e7d32; font-size: 26px; }
 button, input, select { font-family: inherit; }
