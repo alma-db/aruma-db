@@ -245,7 +245,7 @@ function renderCalendar() {
 
           ${dayTwicas.map(v=>`
             <div class="calendar-item calendar-twitcasting" title="${esc(v.time||"")} ${esc(v.title||"ツイキャス")}">
-              <img src="twicas.jpg">
+              <img src="image.jpeg">
               <span>ツイキャス</span>
             </div>`).join("")}
 
