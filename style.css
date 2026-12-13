@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Keifont";
+  src: url("https://cdn.jsdelivr.net/npm/@fontpkg/keifont@1.1.0/keifont.ttf") format("truetype");
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -11,9 +17,9 @@ body {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif;
-  background: #f6f7fb;
-  color: #20232a;
+  font-family: "Keifont", -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif;
+  background: #e9f6e1;
+  color: #2f4a2f;
 }
 
 .wrap {
@@ -23,14 +29,16 @@ body {
 }
 
 header {
-  background: #fff;
-  border-bottom: 1px solid #e7e8ee;
+  background: transparent;
+  border-bottom: none;
+  text-align: center;
   padding: 24px 16px;
 }
 
 h1 {
   margin: 0;
-  font-size: 28px;
+  font-size: 32px;
+  color: #2e7d32;
 }
 
 header p {
@@ -615,3 +623,6 @@ th {
 .section-title { margin: 28px 0 0; font-size: 20px; }
 .section-title + .calendar-section,
 .section-title + .events-section { margin-top: 12px; }
+
+.section-title { color: #2e7d32; }
+button, input, select { font-family: inherit; }
