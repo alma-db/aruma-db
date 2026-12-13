@@ -611,3 +611,7 @@ th {
 .calendar-twitcasting span { color: #1b7a3d; }
 
 .live-now-section { margin-top: 28px; }
+
+.section-title { margin: 28px 0 0; font-size: 20px; }
+.section-title + .calendar-section,
+.section-title + .events-section { margin-top: 12px; }
