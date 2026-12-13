@@ -513,7 +513,9 @@ th {
   }
 
   .calendar-item span,
-  .calendar-twitcasting {
+  .calendar-twitcasting,
+  .calendar-schedule,
+  .calendar-schedule strong {
     font-size: 8px;
   }
 
@@ -576,13 +578,13 @@ th {
   padding: 5px 3px;
   border-radius: 6px;
   font-size: 10px;
-  font-weight: bold;
+  font-weight: normal;
   text-align: center;
   line-height: 1.35;
   word-break: break-all;
 }
 .calendar-schedule span { display: block; }
-.calendar-schedule strong { display: block; font-size: 11px; }
+.calendar-schedule strong { display: block; font-size: 10px; font-weight: normal; }
 .legend-schedule { color: #c2185b; }
 
 .legend-twicas { color: #1b7a3d; }
