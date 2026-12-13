@@ -44,6 +44,7 @@ Promise.all([
   renderTwitch();
   renderEvents();
   renderCalendar();
+  renderLiveNow();
 })
 .catch(e => console.error("データ読み込みエラー:",e));
 
@@ -274,11 +275,13 @@ function getTypeLabel(type) {
 $("#prevMonth")?.addEventListener("click",()=>{
   calendarDate.setMonth(calendarDate.getMonth()-1);
   renderCalendar();
+  renderLiveNow();
 });
 
 $("#nextMonth")?.addEventListener("click",()=>{
   calendarDate.setMonth(calendarDate.getMonth()+1);
   renderCalendar();
+  renderLiveNow();
 });
 
 
@@ -375,4 +378,29 @@ function renderEvents() {
 function formatEventDate(s) {
   const d=new Date(s);
   return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+}
+
+/* 配信中 */
+function renderLiveNow() {
+  const section = $("#liveNowSection");
+  const el = $("#liveNow");
+  if (!section || !el) return;
+  const live = [
+    ...videos.filter(v=>v.isLive).map(v=>({...v,platform:"YouTube",thumb:`https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`})),
+    ...twitchVideos.filter(v=>v.isLive).map(v=>({...v,platform:"Twitch",thumb:twitchThumb(v.thumbnail)}))
+  ];
+  if (!live.length) { section.hidden = true; el.innerHTML = ""; return; }
+  section.hidden = false;
+  el.innerHTML = `<div class="grid">${live.map(v=>`
+    <article class="card">
+      <a href="${v.url}" target="_blank" class="thumbnail-link">
+        <img class="thumbnail" src="${v.thumb}">
+      </a>
+      <div class="live-badge">🔴 NOW LIVE</div>
+      <div class="date">${v.date}</div>
+      <h2>${esc(v.title)}</h2>
+      <div class="meta">
+        <a href="${v.url}" target="_blank">${v.platform}で見る →</a>
+      </div>
+    </article>`).join("")}</div>`;
 }
