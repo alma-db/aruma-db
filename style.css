@@ -33,7 +33,7 @@ header {
 
 h1 {
   margin: 0;
-  font-size: 48px;
+  font-size: 54px;
   color: #2e7d32;
 }
 
@@ -342,7 +342,7 @@ input {
 
 .event-card h3 {
   margin: 5px 0;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.4;
 }
 
@@ -455,7 +455,7 @@ th {
   }
 
   h1 {
-    font-size: 22px;
+    font-size: 28px;
   }
 
   header p {
@@ -555,7 +555,7 @@ th {
   border-width: 2px;
 }
 .event-large .event-date { font-size: 14px; }
-.event-large h3 { font-size: 19px; line-height: 1.4; }
+.event-large h3 { font-size: 17px; line-height: 1.4; }
 .event-large .event-place { font-size: 13px; }
 .event-large p { font-size: 14px; }
 .event-large .event-status { font-size: 12px; padding: 4px 10px; }
@@ -617,9 +617,9 @@ th {
 
 .live-now-section { margin-top: 28px; }
 
-.section-title { margin: 28px 0 0; font-size: 20px; }
+.section-title { margin: 28px 0 0; font-size: 19px; }
 .section-title + .calendar-section,
 .section-title + .events-section { margin-top: 12px; }
 
-.section-title { color: #2e7d32; font-size: 22px; }
+.section-title { color: #2e7d32; font-size: 19px; }
 button, input, select { font-family: inherit; }
