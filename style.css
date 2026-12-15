@@ -33,9 +33,10 @@ header {
 
 h1 {
   margin: 0;
-  font-size: clamp(24px, 7vw, 54px);
+  font-size: clamp(19px, 5.6vw, 54px);
   color: #2e7d32;
   white-space: nowrap;
+  letter-spacing: -0.03em;
 }
 
 header p {
@@ -456,7 +457,7 @@ th {
   }
 
   h1 {
-    font-size: clamp(24px, 7vw, 28px);
+    font-size: clamp(19px, 5.6vw, 24px);
   }
 
   header p {
