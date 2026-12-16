@@ -2,6 +2,8 @@ name: Update YouTube, Twitch and TwitCasting database
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   contents: write
@@ -45,4 +47,4 @@ jobs:
           else
             git commit -m "Auto-update YouTube, Twitch and TwitCasting data"
             git push
-          fi
+            fi
