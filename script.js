@@ -199,7 +199,7 @@ function renderCalendar() {
     const dayYokupara = yokupara.filter(v=>v.date===date);
     const daySchedule = schedule
       .filter(v=>v.date===date && !scheduleArchived(v))
-      .sort((a,b)=>String(a.time||"").localeCompare(String(b.time||"")));
+      .sort((a,b)=>{const ka=(a.title&&a.title.includes("二次会"))?2:(a.time?0:1);const kb=(b.title&&b.title.includes("二次会"))?2:(b.time?0:1);return ka-kb||String(a.time||"").localeCompare(String(b.time||""));});
 
     html += `
       <div class="calendar-day">
