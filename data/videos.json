@@ -1,9 +1,19 @@
 [
   {
     "date": "2026-12-18",
-    "title": "【ネタバレ注意】マーダーミステリー『エイダ』【ヴァル役：中野あるま視点】",
+    "title": "また１週間ぶりになったフルパバロラント【VALORANT】",
     "type": "LIVE",
     "isLive": true,
+    "game": "",
+    "participants": [],
+    "url": "https://www.youtube.com/watch?v=DF2cpRELQzg",
+    "videoId": "DF2cpRELQzg"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "【ネタバレ注意】マーダーミステリー『エイダ』【ヴァル役：中野あるま視点】",
+    "type": "LIVE",
+    "isLive": false,
     "game": "",
     "participants": [],
     "url": "https://www.youtube.com/watch?v=G2ugdb1hDQE",
