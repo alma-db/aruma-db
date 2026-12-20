@@ -102,7 +102,17 @@
       "GM：ガッちゃん／髙橋ヨスガ"
     ],
     "keywords": [
-      "作為村"
+      "作為村",
+      "作為した"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "time": "21:00",
+    "title": "GEN村",
+    "participants": [],
+    "keywords": [
+      "gen村"
     ]
   },
   {
@@ -144,7 +154,8 @@
     "title": "チーム対抗作為村",
     "participants": [],
     "keywords": [
-      "作為村"
+      "作為村",
+      "作為した"
     ]
   },
   {
@@ -164,6 +175,16 @@
     "participants": [],
     "keywords": [
       "pubg"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "time": "23:30",
+    "title": "高田村7dtd",
+    "participants": [],
+    "keywords": [
+      "7dtd",
+      "7 days to die"
     ]
   }
 ]
