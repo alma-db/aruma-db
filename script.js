@@ -171,7 +171,7 @@ function scheduleArchived(s) {
   });
   const hit = item => dates.includes(item.date) &&
     keywords.some(k => k && norm(item.title).includes(k));
-  return videos.some(v => v.type==="LIVE" && hit(v)) || twitchVideos.some(hit);
+  return videos.some(v => v.type==="LIVE" && hit(v)) || twitchVideos.some(hit) || yokupara.some(hit) || harumin.some(hit);
 }
 
 function renderCalendar() {
@@ -240,8 +240,9 @@ function renderCalendar() {
             </a>`).join("")}
 
           ${dayYokupara.map(v=>`
-            <a href="${v.url}" target="_blank" class="calendar-yokupara" title="${esc(v.title)}">
-              💜 よく☆ぱら
+            <a href="${v.url}" target="_blank" class="calendar-item calendar-yokupara" title="${esc(v.title)}">
+              ${v.thumbnail?`<img src="${v.thumbnail}">`:""}
+              <span>💜 よく☆ぱら</span>
             </a>`).join("")}
 
           ${dayTwicas.map(v=>`
