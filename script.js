@@ -193,8 +193,11 @@ function renderCalendar() {
     const date = `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 
     const dayVideos = videos.filter(v=>v.date===date);
-    const dayTwitch = twitchVideos.filter(v=>v.date===date);
-    const dayTwicas = twicas.filter(v=>v.date===date);
+    const dayMovies = dayVideos.filter(v=>v.type!=="LIVE");
+    const dayLives = dayVideos.filter(v=>v.type==="LIVE").reverse();
+    const dayTwitch = twitchVideos.filter(v=>v.date===date).reverse();
+    const dayTwicas = twicas.filter(v=>v.date===date)
+      .sort((a,b)=>String(a.time||"").localeCompare(String(b.time||"")));
     const dayHarumin = harumin.filter(v=>v.date===date);
     const dayYokupara = yokupara.filter(v=>v.date===date);
     const daySchedule = schedule
@@ -206,7 +209,27 @@ function renderCalendar() {
         <div class="calendar-date">${d}</div>
         <div class="calendar-items">
 
-          ${dayVideos.map(v=>`
+          ${dayMovies.map(v=>`
+            <a href="${v.url}" target="_blank"
+              class="calendar-item ${getTypeClass(v.type)}"
+              title="${esc(v.title)}">
+              <img src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg">
+              <span>${getTypeLabel(v.type)}</span>
+            </a>`).join("")}
+
+          ${dayHarumin.map(v=>`
+            <a href="${v.url}" target="_blank" class="calendar-item calendar-harumin" title="${esc(v.title)}">
+              <img src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg">
+              <span>はるみんHQ</span>
+            </a>`).join("")}
+
+          ${dayYokupara.map(v=>`
+            <a href="${v.url}" target="_blank" class="calendar-item calendar-yokupara" title="${esc(v.title)}">
+              ${v.thumbnail?`<img src="${v.thumbnail}">`:""}
+              <span>💜 よく☆ぱら</span>
+            </a>`).join("")}
+
+          ${dayLives.map(v=>`
             <a href="${v.url}" target="_blank"
               class="calendar-item ${getTypeClass(v.type)}"
               title="${esc(v.title)}">
@@ -226,29 +249,17 @@ function renderCalendar() {
               <span>Twitch</span>
             </a>`).join("")}
 
+          ${dayTwicas.map(v=>`
+            <div class="calendar-item calendar-twitcasting" title="${esc(v.time||"")} ${esc(v.title||"ツイキャス")}">
+              <img src="image.jpeg">
+              <span>ツイキャス</span>
+            </div>`).join("")}
+
           ${daySchedule.map(v=>`
             <div class="calendar-schedule"
               title="${esc(v.title)}${v.participants&&v.participants.length?"｜"+esc(v.participants.join("、")):""}">
               <span>🕗 ${esc(v.time||"")} 予定</span>
               <strong>${esc(v.title)}</strong>
-            </div>`).join("")}
-
-          ${dayHarumin.map(v=>`
-            <a href="${v.url}" target="_blank" class="calendar-item calendar-harumin" title="${esc(v.title)}">
-              <img src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg">
-              <span>はるみんHQ</span>
-            </a>`).join("")}
-
-          ${dayYokupara.map(v=>`
-            <a href="${v.url}" target="_blank" class="calendar-item calendar-yokupara" title="${esc(v.title)}">
-              ${v.thumbnail?`<img src="${v.thumbnail}">`:""}
-              <span>💜 よく☆ぱら</span>
-            </a>`).join("")}
-
-          ${dayTwicas.map(v=>`
-            <div class="calendar-item calendar-twitcasting" title="${esc(v.time||"")} ${esc(v.title||"ツイキャス")}">
-              <img src="image.jpeg">
-              <span>ツイキャス</span>
             </div>`).join("")}
 
         </div>
